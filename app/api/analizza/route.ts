@@ -37,10 +37,13 @@ export async function POST(req: Request) {
   if (!fotoBase64 && testo.length < 3) return errore("Scatta una foto del piatto o scrivi cosa hai mangiato.");
   if (testo.length > LIMITI.caratteriTesto) return errore("La descrizione è troppo lunga.");
 
+  // Prove automatiche della qualità: con il segreto giusto non contano come analisi gratuite.
+  const segreto = process.env.PROVA_SEGRETO;
+  const prova = Boolean(segreto && segreto.length >= 24 && req.headers.get("x-prova") === segreto);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "sconosciuto";
-  if (conta(`ora:${ip}`, 3_600_000) >= LIMITI.richiesteOra) return errore("Troppe richieste in poco tempo. Riprova tra qualche minuto.", 429);
+  if (!prova && conta(`ora:${ip}`, 3_600_000) >= LIMITI.richiesteOra) return errore("Troppe richieste in poco tempo. Riprova tra qualche minuto.", 429);
 
-  const stato = pagamentiAttivi() ? await statoPro(req) : { attivo: true, subId: null, rinnovaCookie: false, annullaCookie: false };
+  const stato = prova ? { attivo: true, subId: null, rinnovaCookie: false, annullaCookie: false } : pagamentiAttivi() ? await statoPro(req) : { attivo: true, subId: null, rinnovaCookie: false, annullaCookie: false };
   const usate = stato.attivo ? 0 : gratisUsate(req);
   if (stato.attivo && stato.subId && conta(`pro:${stato.subId}`, 86_400_000) >= PRO_GIORNO) {
     return errore("Hai raggiunto il limite giornaliero. Riprendi domani o scrivici.", 429);
