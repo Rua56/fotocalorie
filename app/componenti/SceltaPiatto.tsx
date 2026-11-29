@@ -14,7 +14,7 @@ const arrotonda = (n: number) => Math.round(n / 5) * 5;
 
 // La cosa viva della home: scegli il piatto e la porzione, lo scontrino si ristampa con i conti veri delle schede.
 export default function SceltaPiatto() {
-  const [scelto, setScelto] = useState(0);
+  const [scelto, setScelto] = useState(1);
   const [porzione, setPorzione] = useState(1);
   const s = SCONTRINI[scelto];
   const x = PORZIONI[porzione].x;

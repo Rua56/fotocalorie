@@ -148,7 +148,7 @@ textarea { resize: vertical; min-height: 70px; }
 .scelta-menu { display: grid; gap: 4px; }
 .voce-menu { justify-content: space-between; width: 100%; padding: 16px 18px; background: transparent; border: 0; color: var(--inchiostro); font-size: clamp(20px, 1.8vw, 26px); font-weight: 650; letter-spacing: -0.02em; text-align: left; }
 .voce-menu b { font-size: var(--t-piccolo); font-weight: 600; color: var(--tenue); }
-.voce-menu:hover:not(:disabled) { background: var(--fondo); transform: translateX(4px); }
+.voce-menu:hover:not(:disabled):not([aria-checked="true"]) { background: var(--fondo); transform: translateX(4px); }
 .voce-menu[aria-checked="true"] { background: var(--inchiostro); color: var(--fondo); }
 .voce-menu[aria-checked="true"] b { color: var(--fondo); }
 .scelta-foto { margin: 0; animation: sali-su 0.6s var(--morbido) both; }
@@ -352,3 +352,4 @@ main.testo + .piede { margin-top: 0; }
 .olio-tabella tr:nth-child(2) td { color: inherit; }
 .privacy-lista b { color: var(--fondo); }
 @media (max-width: 620px) { .scelta-conto { order: 2; } .scelta-foto { order: 3; } }
+.foto[src*="Tiramisu"] { object-position: 40% 90%; }
