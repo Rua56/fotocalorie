@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Conta le calorie con una foto, in italiano",
     start_url: "/diario",
     display: "standalone",
-    background_color: "#fbf7ef",
-    theme_color: "#fbf7ef",
+    background_color: "#f1f0e8",
+    theme_color: "#f1f0e8",
     lang: "it",
     icons: [
       { src: "/icona-192.png", sizes: "192x192", type: "image/png" },

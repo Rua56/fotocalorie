@@ -14,9 +14,8 @@ const CORPO = encodeURIComponent("Ciao, vorrei il mio link creator.\n\nNome o ni
 export default function Creator() {
   return (
     <Pagina stretta>
-      <span className="etichetta">Per creator di fitness, cucina e nutrizione</span>
       <h1>Il 50% di ogni abbonamento che porti. Per 12 mesi.</h1>
-      <p className="sub">Nessun costo, nessun minimo di follower, nessun contenuto obbligatorio. Ti diamo un link personale e uno sconto per chi ti segue: ogni abbonamento che arriva da te ti fa guadagnare metà dell&apos;incasso.</p>
+      <p className="sub">Per creator di fitness, cucina e nutrizione. Nessun costo, nessun minimo di follower, nessun contenuto obbligatorio. Ti diamo un link personale e uno sconto per chi ti segue: ogni abbonamento che arriva da te ti fa guadagnare metà dell&apos;incasso.</p>
       <p><a className="bottone grande" href={`mailto:${EMAIL}?subject=${OGGETTO}&body=${CORPO}`}>Chiedi il tuo link</a></p>
 
       <h2>Quanto guadagni</h2>

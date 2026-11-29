@@ -115,7 +115,7 @@ function Cerchio({ consumate, obiettivo }: { consumate: number; obiettivo: numbe
     <div className="cerchio">
       <svg width="132" height="132" viewBox="0 0 132 132" aria-hidden="true">
         <circle cx="66" cy="66" r={r} stroke="#f2e7d0" strokeWidth="12" fill="none" />
-        {quota > 0 && <circle cx="66" cy="66" r={r} stroke={oltre ? "#d6452b" : "#2f7d4f"} strokeWidth="12" fill="none" strokeLinecap="round" strokeDasharray={`${circ * quota} ${circ}`} />}
+        {quota > 0 && <circle cx="66" cy="66" r={r} stroke={oltre ? "#c8412a" : "#173a2c"} strokeWidth="12" fill="none" strokeLinecap="round" strokeDasharray={`${circ * quota} ${circ}`} />}
       </svg>
       <div className="dentro">
         {obiettivo ? (

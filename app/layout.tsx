@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree, Fraunces } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 
-const testo = Figtree({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
-const titoli = Fraunces({ subsets: ["latin"], variable: "--font-titoli", display: "swap", weight: ["600", "700"] });
+// Un solo carattere per tutto il sito: grottesco con un po' di carattere, cifre tabulari negli scontrini.
+const testo = Bricolage_Grotesque({ subsets: ["latin"], variable: "--font-ui", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.SITO_URL ?? "https://fotocalorie.vercel.app"),
@@ -15,11 +15,11 @@ export const metadata: Metadata = {
   appleWebApp: { capable: true, title: "FotoCalorie", statusBarStyle: "default" },
 };
 
-export const viewport: Viewport = { themeColor: "#fbf7ef", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const viewport: Viewport = { themeColor: "#f1f0e8", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="it" className={`${testo.variable} ${titoli.variable}`}>
+    <html lang="it" className={testo.variable}>
       <body>{children}</body>
     </html>
   );

@@ -21,3 +21,14 @@ for (const x of PIATTI) {
 }
 assert.equal(somma([{ kcal: 100, proteine: 5, carboidrati: 10, grassi: 3 }], 1.5).kcal, 150);
 console.log(`OK: ${PIATTI.length} piatti, obiettivo esempio ${o.kcal} kcal`);
+
+// Gli scontrini della home devono sommare ai valori delle schede.
+{
+  const { SCONTRINI, totale } = await import("../lib/scontrini.ts");
+  const { piatto } = await import("../lib/piatti.ts");
+  const attesi: Record<string, number> = { carbonara: piatto("carbonara")!.kcal, pizza: piatto("pizza-margherita")!.kcal, lasagne: piatto("lasagne")!.kcal, parmigiana: piatto("parmigiana-di-melanzane")!.kcal, arancino: piatto("arancino")!.kcal, colazione: piatto("cornetto")!.kcal + piatto("cappuccino")!.kcal };
+  for (const s of SCONTRINI) {
+    if (totale(s) !== attesi[s.id]) throw new Error(`Scontrino ${s.id}: ${totale(s)} invece di ${attesi[s.id]}`);
+  }
+  console.log("ok scontrini della home");
+}
